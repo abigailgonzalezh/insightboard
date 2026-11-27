@@ -1,58 +1,42 @@
-import { NavLink, Outlet } from 'react-router'
+import { useState } from 'react'
+import { Outlet } from 'react-router'
+
+import { Header } from './Header'
+import { Sidebar } from './Sidebar'
 
 import { cn } from '@/lib/utils'
 
-const navigationItems = [
-  {
-    label: 'Overview',
-    path: '/dashboard',
-  },
-  {
-    label: 'Data Explorer',
-    path: '/data-explorer',
-  },
-  {
-    label: 'Data Import',
-    path: '/data-import',
-  },
-  {
-    label: 'Settings',
-    path: '/settings',
-  },
-]
-
 export function AppLayout() {
+  const [collapsed, setCollapsed] = useState(false)
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b bg-card px-6 py-4">
-        <div className="flex flex-wrap items-center gap-6">
-          <span className="text-xl font-bold tracking-tight text-primary">InsightBoard</span>
+    <div className="flex min-h-dvh bg-background text-foreground">
+      {/* Desktop sidebar */}
+      <aside
+        id="desktop-sidebar"
+        className={cn(
+          'sticky top-0 hidden h-dvh shrink-0 border-r md:block',
+          'transition-[width] duration-200 motion-reduce:transition-none',
+          collapsed ? 'w-20' : 'w-64',
+        )}
+      >
+        <Sidebar collapsed={collapsed} />
+      </aside>
 
-          <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-2">
-            {navigationItems.map(({ label, path }) => (
-              <NavLink
-                key={path}
-                to={path}
-                end
-                className={({ isActive }) =>
-                  cn(
-                    'rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
-                  )
-                }
-              >
-                {label}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-      </header>
+      {/* Main application area */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Header
+          collapsed={collapsed}
+          onToggleSidebar={() => setCollapsed((previous) => !previous)}
+        />
 
-      <main className="mx-auto w-full max-w-screen-2xl p-6 md:p-8">
-        <Outlet />
-      </main>
+        <main
+          id="main-content"
+          className="mx-auto w-full max-w-screen-2xl flex-1 p-4 sm:p-6 lg:p-8"
+        >
+          <Outlet />
+        </main>
+      </div>
     </div>
   )
 }
