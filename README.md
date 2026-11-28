@@ -1,73 +1,142 @@
-# React + TypeScript + Vite
+# InsightBoard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Turn data into decisions.**
 
-Currently, two official plugins are available:
+InsightBoard is a modern business intelligence dashboard designed to help users explore, visualize, and analyze business data through an intuitive and interactive interface.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The project focuses on scalable frontend architecture, interactive analytics, accessibility, performance, and software engineering best practices.
 
-## React Compiler
+## Project Status
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🚧 Currently under active development.
 
-## Expanding the ESLint configuration
+The application foundation, navigation system, responsive layout, and theme management have been implemented. Data processing and analytics capabilities are under development.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Screenshots
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Light Mode
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+![InsightBoard Light Mode](docs/screenshots/dashboard-light.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Dark Mode
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+![InsightBoard Dark Mode](docs/screenshots/dashboard-dark.png)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Mobile Experience
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+![InsightBoard Mobile](docs/screenshots/dashboard-mobile.png)
+
+## Features
+
+### Implemented
+
+- Feature-based architecture.
+- Responsive application layout.
+- Collapsible desktop sidebar.
+- Mobile navigation.
+- Client-side routing with nested layouts.
+- Light, dark, and system themes.
+- Persistent theme preferences.
+- Reusable UI components.
+- Custom 404 page.
+- ESLint and Prettier configuration.
+
+### Planned
+
+- Interactive sales analytics dashboard.
+- Dynamic KPI calculations.
+- Revenue and category visualizations.
+- Advanced data filtering.
+- Searchable and sortable data tables.
+- CSV import and data validation.
+- Customizable dashboards.
+- Report export.
+- Automated testing.
+
+## Technology Stack
+
+| Technology   | Purpose                       |
+| ------------ | ----------------------------- |
+| React        | User interface                |
+| TypeScript   | Static typing                 |
+| Vite         | Development and build tooling |
+| Tailwind CSS | Styling                       |
+| shadcn/ui    | Reusable UI components        |
+| React Router | Client-side navigation        |
+| Lucide React | Iconography                   |
+| ESLint       | Code quality                  |
+| Prettier     | Code formatting               |
+
+## Architecture
+
+InsightBoard follows a feature-based architecture with clear separation of concerns.
+
+Application features encapsulate their own components, pages, hooks, types, and business logic when necessary.
+
+Shared functionality is extracted into reusable modules to improve maintainability and reduce coupling.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js compatible with the project's Vite version.
+- npm.
+- Git.
+
+### Installation
+
+1. Clone the repository.
+2. Navigate to the project directory.
+3. Run `npm install`.
+4. Run `npm run dev`.
+5. Open `http://localhost:5173`.
+
+## Available Scripts
+
+| Command              | Description                             |
+| -------------------- | --------------------------------------- |
+| npm run dev          | Start the development server            |
+| npm run build        | Build the application for production    |
+| npm run preview      | Preview the production build            |
+| npm run lint         | Run ESLint                              |
+| npm run lint:fix     | Automatically fix supported lint issues |
+| npm run format       | Format source files                     |
+| npm run format:check | Validate source formatting              |
+
+## Architecture Decision Records
+
+Technical decisions are documented in the `docs/adr` directory.
+
+- [ADR 0001 — Feature-Based Architecture](docs/adr/0001-feature-based-architecture.md)
+- [ADR 0002 — React Router](docs/adr/0002-react-router.md)
+- [ADR 0003 — Application Layout and Theme Management](docs/adr/0003-application-layout-and-theme.md)
+
+## Roadmap
+
+- [x] Project initialization
+- [x] Development tooling
+- [x] Design system
+- [x] Feature-based architecture
+- [x] Application routing
+- [x] Responsive layout
+- [x] Theme management
+- [ ] Sales data model
+- [ ] Analytics engine
+- [ ] Interactive charts
+- [ ] Data explorer
+- [ ] CSV import
+- [ ] Advanced filtering
+- [ ] Automated testing
+- [ ] Production deployment
+
+## Project Goals
+
+- Demonstrate modern frontend development practices.
+- Build a maintainable and scalable analytics application.
+- Implement reliable and testable business logic.
+- Explore performance optimization for data-intensive interfaces.
+- Deliver an accessible and intuitive user experience.
+
+---
+
+Built with React and TypeScript.
